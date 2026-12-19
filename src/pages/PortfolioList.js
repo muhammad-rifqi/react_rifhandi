@@ -1,297 +1,112 @@
 import { useEffect, useState } from "react";
-
-import {
-    Link
-} from "react-router-dom";
-
+import { Link } from "react-router-dom";
 import { getPortfolios } from "../api";
-
+import Layout from "../components/Layout";
 
 function PortfolioList() {
+  const [portfolios, setPortfolios] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-    const [portfolios, setPortfolios] = useState([]);
+  useEffect(() => {
+    fetchData();
+  }, []);
 
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        fetchData();
-    }, []);
-
-    async function fetchData() {
-
-        try {
-
-            const data = await getPortfolios();
-
-            setPortfolios(data);
-
-        } catch (error) {
-
-            console.error(error);
-
-        } finally {
-
-            setLoading(false);
-
-        }
+  async function fetchData() {
+    try {
+      const data = await getPortfolios();
+      setPortfolios(Array.isArray(data) ? data : []);
+    } catch (error) {
+      console.error(error);
+      setPortfolios([]);
+    } finally {
+      setLoading(false);
     }
+  }
 
-    if (loading) {
-
-        return (
-            <div className="container mt-5 text-center">
-                <h3>Loading...</h3>
-            </div>
-        );
-    }
-
-    return (
-        <div>
-
-            {/* Navbar */}
-            <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow">
-
-                <div className="container">
-
-                    <Link
-                        className="navbar-brand fw-bold"
-                        to="/"
-                    >
-                        Rifhandi Portfolio
-                    </Link>
-
-                    <button
-                        className="navbar-toggler"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#navbarNav"
-                    >
-                        <span className="navbar-toggler-icon"></span>
-                    </button>
-
-                    <div
-                        className="collapse navbar-collapse"
-                        id="navbarNav"
-                    >
-
-                        <ul className="navbar-nav ms-auto">
-
-                            <li className="nav-item">
-                                <Link
-                                    className="nav-link active"
-                                    to="/"
-                                >
-                                    Portfolio
-                                </Link>
-                            </li>
-
-                            <li className="nav-item">
-                                <Link
-                                    className="nav-link"
-                                    to="/tentang"
-                                >
-                                    Tentang
-                                </Link>
-                            </li>
-
-                        </ul>
-
-                    </div>
-
-                </div>
-
-            </nav>
-
-            {/* Hero */}
-            <div className="hero-section text-center d-flex align-items-center">
-
-                <div className="container">
-
-                    <h1 className="display-4 fw-bold">
-                        Selamat Datang 👋
-                    </h1>
-
-                    <p className="lead mt-3">
-                        Salam hangat untuk para pengunjung.
-                        Terima kasih telah mengunjungi
-                        website portfolio saya.
-                    </p>
-
-                </div>
-
-            </div>
-
-            {/* Portfolio */}
-            <div className="container py-5">
-
-                <h2 className="text-center fw-bold mb-5">
-                    My Portfolio
-                </h2>
-
-                <div className="row">
-
-                    {portfolios.map((item) => (
-
-                        <div
-                            className="col-md-4 mb-4"
-                            key={item.id}
-                        >
-
-                            <div className="card border-0 shadow-lg h-100 portfolio-card">
-
-                                <div className="text-center pt-4">
-
-                                    <img
-                                        src={
-                                            item.image ||
-                                            "/image/cv.png"
-                                        }
-                                        alt={item.title}
-                                        className="rounded-circle"
-                                        style={{
-                                            width: "120px",
-                                            height: "120px",
-                                            objectFit: "cover"
-                                        }}
-                                    />
-
-                                </div>
-
-                                <div className="card-body text-center">
-
-                                    <h5 className="fw-bold">
-                                        {item.title}
-                                    </h5>
-
-                                    <p className="text-muted">
-                                        {item.description}
-                                    </p>
-
-                                    <div className="mb-3">
-
-                                        {item.tech_stack?.map((tech, index) => (
-
-                                            <span
-                                                key={index}
-                                                className="badge bg-primary me-2 mb-2"
-                                            >
-                                                {tech}
-                                            </span>
-
-                                        ))}
-
-                                    </div>
-
-                                    <Link
-                                        to={`/portfolio/${item.id}`}
-                                        className="btn btn-dark"
-                                    >
-                                        Detail Project
-                                    </Link>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    ))}
-
-                </div>
-
-            </div>
-
-            {/* Footer */}
-            <footer className="bg-dark text-light py-5">
-
-                <div className="container text-center">
-
-                    <h4 className="fw-bold mb-3">
-                        Rifhandi
-                    </h4>
-
-                    <p className="text-muted">
-                        Fullstack Developer • Backend • Frontend • Cloud
-                    </p>
-
-                    <div className="d-flex justify-content-center gap-3 flex-wrap mb-4">
-
-                        <a
-                            href="https://wa.me/6281927067602"
-                            className="btn btn-success"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            WhatsApp
-                        </a>
-
-                        <a
-                            href="https://github.com/muhammad-rifqi/"
-                            className="btn btn-light"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            GitHub
-                        </a>
-
-                        <a
-                            href="https://www.youtube.com/@muhammadrifqi9805"
-                            className="btn btn-danger"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Youtube
-                        </a>
-
-                        <a
-                            href="https://www.linkedin.com/in/muhammad-rifqy-004b47107"
-                            className="btn btn-primary"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            LinkedIn
-                        </a>
-
-                    </div>
-
-                    <hr />
-
-                    <p className="mb-0">
-                        © 2026 Copyright by Rifhandi
-                    </p>
-
-                </div>
-
-            </footer>
-
-            {/* Floating WA */}
-            <a
-                href="https://wa.me/6281927067602"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                    position: "fixed",
-                    width: "60px",
-                    height: "60px",
-                    bottom: "20px",
-                    right: "20px",
-                    backgroundColor: "#25D366",
-                    color: "#fff",
-                    borderRadius: "50%",
-                    textAlign: "center",
-                    fontSize: "30px",
-                    boxShadow: "2px 2px 10px rgba(0,0,0,0.3)",
-                    zIndex: 1000,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    textDecoration: "none"
-                }}
-            >
-                💬
+  return (
+    <Layout>
+      <section className="hero-section text-center">
+        <div className="container position-relative">
+          <span className="hero-eyebrow">Fullstack Developer</span>
+          <h1 className="hero-title">
+            Membangun solusi digital
+            <br />
+            yang rapi dan berdampak.
+          </h1>
+          <p className="hero-lead">
+            Halo, saya Rifhandi. Saya membantu mewujudkan produk web yang modern,
+            cepat, dan mudah dikembangkan — dari tampilan hingga sistem di baliknya.
+          </p>
+          <div className="hero-actions d-flex justify-content-center gap-3 flex-wrap">
+            <a className="btn btn-hero-primary" href="#portfolio">
+              Lihat Portfolio
             </a>
+            <Link className="btn btn-hero-outline" to="/tentang">
+              Tentang Saya
+            </Link>
+          </div>
         </div>
-    );
+      </section>
+
+      <section className="section-block" id="portfolio">
+        <div className="container">
+          <div className="section-header text-center">
+            <span className="section-label">Karya Pilihan</span>
+            <h2 className="section-title">Portfolio</h2>
+            <p className="section-subtitle">
+              Beberapa project yang pernah saya kerjakan dengan berbagai teknologi.
+            </p>
+          </div>
+
+          {loading ? (
+            <div className="loading-state">
+              <div className="spinner-border" role="status">
+                <span className="visually-hidden">Loading...</span>
+              </div>
+              <p className="mt-3 mb-0">Memuat portfolio...</p>
+            </div>
+          ) : portfolios.length === 0 ? (
+            <div className="empty-state">
+              <h3>Belum ada portfolio</h3>
+              <p className="mb-0">Portfolio akan segera ditampilkan di sini.</p>
+            </div>
+          ) : (
+            <div className="row g-4">
+              {portfolios.map((item) => (
+                <div className="col-md-6 col-lg-4" key={item.id}>
+                  <div className="card portfolio-card h-100">
+                    <div className="card-img-wrap">
+                      <img
+                        src={item.image || "/image/cv.png"}
+                        alt={item.title}
+                        className="portfolio-avatar"
+                      />
+                    </div>
+                    <div className="card-body text-center d-flex flex-column">
+                      <h5 className="card-title">{item.title}</h5>
+                      <p className="card-text">{item.description}</p>
+                      <div className="mb-4">
+                        {item.tech_stack?.map((tech, index) => (
+                          <span key={index} className="tech-badge">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="mt-auto">
+                        <Link to={`/portfolio/${item.id}`} className="btn btn-outline-accent">
+                          Lihat Detail
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    </Layout>
+  );
 }
 
 export default PortfolioList;
