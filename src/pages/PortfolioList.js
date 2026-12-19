@@ -77,9 +77,14 @@ function PortfolioList() {
                   <div className="card portfolio-card h-100">
                     <div className="card-img-wrap">
                       <img
-                        src={item.image || "/image/cv.png"}
+                        src={item.image || "/image/project-placeholder.svg"}
                         alt={item.title}
                         className="portfolio-avatar"
+                        loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = "/image/project-placeholder.svg";
+                        }}
                       />
                     </div>
                     <div className="card-body text-center d-flex flex-column">

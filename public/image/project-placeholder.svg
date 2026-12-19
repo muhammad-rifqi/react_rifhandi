@@ -1,0 +1,35 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="Project placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e2b4f"/>
+      <stop offset="100%" stop-color="#4f6df5"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="640" cy="140" r="220" fill="#ffffff" fill-opacity="0.05"/>
+  <circle cx="120" cy="700" r="260" fill="#ffffff" fill-opacity="0.05"/>
+  <g transform="translate(170 190)">
+    <rect x="0" y="0" width="460" height="320" rx="26" fill="url(#panel)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2"/>
+    <rect x="0" y="0" width="460" height="58" rx="26" fill="#ffffff" fill-opacity="0.10"/>
+    <rect x="0" y="36" width="460" height="22" fill="#ffffff" fill-opacity="0.10"/>
+    <circle cx="38" cy="29" r="8" fill="#ff7b72"/>
+    <circle cx="64" cy="29" r="8" fill="#f2cc60"/>
+    <circle cx="90" cy="29" r="8" fill="#7ee787"/>
+    <rect x="44" y="108" width="150" height="12" rx="6" fill="#ffffff" fill-opacity="0.55"/>
+    <rect x="44" y="140" width="250" height="10" rx="5" fill="#ffffff" fill-opacity="0.28"/>
+    <rect x="44" y="164" width="210" height="10" rx="5" fill="#ffffff" fill-opacity="0.22"/>
+    <rect x="44" y="188" width="230" height="10" rx="5" fill="#ffffff" fill-opacity="0.18"/>
+    <rect x="44" y="236" width="110" height="38" rx="10" fill="#7c93f8"/>
+    <rect x="166" y="236" width="96" height="38" rx="10" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.28"/>
+    <g transform="translate(320 120)">
+      <polyline points="0,26 26,0 52,26 78,0 104,26" fill="none" stroke="#a9bcff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="0,76 26,50 52,76 78,50 104,76" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <text x="400" y="610" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="44" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="2">PROJECT</text>
+  <text x="400" y="652" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="20" font-weight="500" fill="#d7def5" text-anchor="middle" letter-spacing="5">PORTFOLIO</text>
+</svg>

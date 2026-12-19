@@ -61,8 +61,12 @@ function PortfolioDetail() {
                 <div className="col-lg-5">
                   <div className="detail-media">
                     <img
-                      src={portfolio.image || "/image/cv.png"}
+                      src={portfolio.image || "/image/project-placeholder.svg"}
                       alt={portfolio.title}
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = "/image/project-placeholder.svg";
+                      }}
                     />
                   </div>
                 </div>
